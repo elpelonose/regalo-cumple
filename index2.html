@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cintas Progresivas</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: black;
+      gap: 0;
+      background: url("img/fondo.jpg") no-repeat center center fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+    }
+
+    .cinta-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 0;
+      justify-content: center;
+    }
+
+    .cinta-container:not(:first-child) {
+      display: none;
+    }
+
+    .cinta {
+      display: flex;
+      gap: 20px;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 30px 20px;
+      position: relative;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+      overflow: hidden;
+      transition: width 0.8s ease;
+      width: 25%;
+    }
+
+    .frame {
+      width: 200px;
+      height: 150px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .frame-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+    }
+
+    .frame:hover .frame-inner {
+      transform: rotateY(180deg);
+    }
+
+    .frame-front, .frame-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+      font-weight: bold;
+      box-shadow: 
+        0 0 15px rgba(255,255,255,0.1),
+        inset 0 0 10px rgba(0,0,0,0.3);
+      transition: 0.3s;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .frame-front {
+      background: linear-gradient(145deg, #f0f0f0, #d9d9d9);
+      color: black;
+    }
+
+    .frame-back {
+      background: #222;
+      color: #fff;
+      transform: rotateY(180deg);
+    }
+
+    .frame:hover .frame-front,
+    .frame:hover .frame-back {
+      box-shadow: 0 0 20px #ff00ff, 0 0 40px #00ffff;
+      text-shadow: 0 0 8px #fff;
+    }
+
+    .cinta::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 0;
+      right: 0;
+      height: 15px;
+      background: repeating-linear-gradient(
+        to right,
+        #fff 0 20px,
+        #000 20px 40px
+      );
+      border-radius: 10px;
+    }
+
+    .cinta::after {
+      content: "";
+      position: absolute;
+      bottom: 5px;
+      left: 0;
+      right: 0;
+      height: 15px;
+      background: repeating-linear-gradient(
+        to right,
+        #fff 0 20px,
+        #000 20px 40px
+      );
+      border-radius: 10px;
+    }
+
+    .flecha {
+      background: black;
+      color: white;
+      border: none;
+      font-size: 24px;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .flecha:hover {
+      background: #444;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- 🎬 Cinta 1 -->
+  <section class="cinta-container">
+
+      <!-- 🔉 Control de volumen -->
+<div style="position:fixed; bottom:15px; right:15px; background:rgba(0,0,0,0.6); 
+            padding:10px 15px; border-radius:10px; color:white; font-size:14px;">
+  🔊 Volumen 
+  <input id="volControl" type="range" min="0" max="1" step="0.05" value="1" />
+</div>
+    <div class="cinta">
+      <div class="frame"><div class="frame-inner">
+        <div class="frame-front">Recuerda que los mejores momentos de tu vida aun no han sucedido</div>
+        <div class="frame-back">✨ No dejes que nadie sepa lo que estas haciendo haste que este echo</div>
+      </div></div>
+      <div class="frame"><div class="frame-inner">
+        <div class="frame-front">La unica persona que se preocuba por tus esperanzas y sueños, eres tu</div>
+        <div class="frame-back"> Y la unica que los hara realidad, eres tu </div>
+      </div></div>
+      <div class="frame"><div class="frame-inner">
+        <div class="frame-front">Olvida lo que te duele </div>
+        <div class="frame-back">💡Pero nunca lo que te enseño</div>
+      </div></div>
+      <div class="frame"><div class="frame-inner">
+        <div class="frame-front">La vida es corta, vívela</div>
+        <div class="frame-back">🔥El amor es raro, agarralo</div>
+      </div></div>
+      <div class="frame"><div class="frame-inner">
+        <div class="frame-front">Los errores son escalones no obstaculos</div>
+        <div class="frame-back">Aprnde de ellos  y sigue  adelante</div>
+      </div></div>
+    </div>
+    <button class="flecha">➡</button>
+  </section>
+
+  <!-- 🎬 Cinta 2 -->
+  <section class="cinta-container">
+    <div class="cinta">
+      <div class="frame"><div class="frame-inner">
+        <div class="frame-front">Desearía que dejes de estar en mis sueños </div>
+        <div class="frame-back">para que entres en mi realidad </div>
+      </div></div>
+      <div class="frame"><div class="frame-inner">
+        <div class="frame-front"> Quisiera ser el aire que respiras, quisiera ser el sol que te ilumina</div>
+        <div class="frame-back">pero lo que más quisiera ser, es el amor de tu vida</div>
+      </div></div>
+      <div class="frame"><div class="frame-inner">
+        <div class="frame-front">No eres Google, pero tienes todo lo que estoy buscando</div>
+        <div class="frame-back"> Contigo, hasta el silencio suena bonito</div>
+      </div></div>
+      <div class="frame"><div class="frame-inner">
+        <div class="frame-front">A veces me pregunto si vale la pena luchar por amor</div>
+        <div class="frame-back">pero después recuerdo tu rostro y estoy preparado para la guerra</div>
+      </div></div>
+      <div class="frame"><div class="frame-inner">
+        <div class="frame-front">A tu lado he aprendido lo que significa amar con paciencia</div>
+        <div class="frame-back">reír con complicidad y soñar en equipo.</div>
+      </div></div>
+    </div>
+    <button class="flecha">➡</button>
+  </section>
+
+  <!-- 🎬 Cinta 3 (con flecha ahora) -->
+<!-- 🎬 Cinta 3 -->
+<section class="cinta-container">
+  <div class="cinta">
+    <div class="frame"><div class="frame-inner">
+      <div class="frame-front">Empieza a darte a ti misma las oportunidades</div>
+      <div class="frame-back">Que le das a los demas</div>
+    </div></div>
+    <div class="frame"><div class="frame-inner">
+      <div class="frame-front">Pensé que el adios era el final pero...</div>
+      <div class="frame-back">Se convirtio en un nuevo comienzo</div>
+    </div></div>
+    <div class="frame"><div class="frame-inner">
+      <div class="frame-front">Quiza eres como una estrella, un radiante abismo que regala su luz a todo,</div>
+      <div class="frame-back"> aunque en ocasiones se este muriendo por dentro</div>
+    </div></div>
+    <div class="frame"><div class="frame-inner">
+      <div class="frame-front">Quiza eres como una estrella fugaz que se esta negando a apagarse;</div>
+      <div class="frame-back">y ofrecer su brillo hasta el ultimo aliento solo para que otros pidan su deseo</div>
+    </div></div>
+  </div>
+  <button class="flecha">➡</button>
+
+  <audio id="bgMusic" src="sounds/fondo1.mp3" autoplay loop></audio>
+</section>
+
+<!-- 🎵 Botón final hacia la canción -->
+<div id="final-boton" style="display:none; text-align:center; margin:40px;">
+  <button onclick="window.location.href='index4.html'" 
+          style="background:#1db954; color:white; border:none; padding:15px 30px; 
+                 border-radius:30px; font-size:20px; font-weight:bold; cursor:pointer;
+                 box-shadow:0 4px 15px rgba(0,0,0,0.4); transition:0.3s;">
+    🎶 Y aun con todo eso,deseo que puedas brillar como nunca lo hiciste antes te dedico esto 💚
+  </button>
+</div>
+
+
+  <!-- 🔊 Sonidos -->
+  <audio id="flipSound" src="sounds/flip.mp3" preload="auto"></audio>
+  <audio id="clickSound" src="#" preload="auto"></audio>
+
+<script>
+  const containers = document.querySelectorAll(".cinta-container");
+  const flipSound = document.getElementById("flipSound");
+  const clickSound = document.getElementById("clickSound");
+
+  containers.forEach((container, index) => {
+    const cinta = container.querySelector(".cinta");
+    const boton = container.querySelector(".flecha");
+
+    container.progreso = 25;
+    cinta.style.width = "25%";
+
+    if (boton) {
+      boton.onclick = () => {
+        clickSound.play();
+        if (container.progreso < 100) {
+          container.progreso += 25;
+          cinta.style.width = container.progreso + "%";
+
+          if (container.progreso >= 100) {
+            boton.style.display = "none";
+
+            if (index + 1 < containers.length) {
+              // 👉 Mostrar la siguiente cinta
+              containers[index + 1].style.display = "flex";
+            } else {
+              // 👉 Si ya no hay más cintas, mostrar el botón final
+              document.getElementById("final-boton").style.display = "block";
+            }
+          }
+        }
+      };
+    }
+      document.addEventListener("click", () => {
+    const bg = document.getElementById("bgMusic");
+    if (bg.paused) {
+      bg.play();
+    }
+  });
+
+  const volControl = document.getElementById("volControl");
+const bg = document.getElementById("bgMusic");
+
+// valor inicial
+bg.volume = 1;
+
+volControl.addEventListener("input", () => {
+  bg.volume = volControl.value;
+});
+
+    // 🔊 Sonido al girar cada frame
+    const frames = container.querySelectorAll(".frame-inner");
+    frames.forEach(f => {
+      f.addEventListener("mouseenter", () => {
+        flipSound.currentTime = 0;
+        flipSound.play();
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

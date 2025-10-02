@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letras al Estilo Spotify</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .song-card {
+            background: linear-gradient(135deg, #1db954 0%, #191414 100%);
+            border-radius: 12px;
+            padding: 25px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(29, 185, 84, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .song-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(29, 185, 84, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .song-info {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .song-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .song-artist {
+            font-size: 16px;
+            color: #b3b3b3;
+            margin-bottom: 15px;
+        }
+
+        .album-art {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .album-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lyrics-container {
+            width: 100%;
+            background: rgba(25, 20, 20, 0.8);
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #1db954 #121212;
+        }
+
+        .lyrics-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .lyrics-container::-webkit-scrollbar-track {
+            background: #121212;
+            border-radius: 3px;
+        }
+
+        .lyrics-container::-webkit-scrollbar-thumb {
+            background: #1db954;
+            border-radius: 3px;
+        }
+
+        .lyric-line {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            color: #b3b3b3;
+        }
+
+        .lyric-line.active {
+            color: #ffffff;
+            background: rgba(29, 185, 84, 0.2);
+            transform: scale(1.05);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: #1db954;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .control-btn {
+            background: #1db954;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .control-btn:hover {
+            background: #1ed760;
+            transform: scale(1.05);
+        }
+
+        .control-btn:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 600px) {
+            .song-title {
+                font-size: 20px;
+            }
+            
+            .album-art {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .lyric-line {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="song-card">
+            <div class="song-info">
+                <div class="album-art">
+                    <img src="https://images.genius.com/a948ca590c98f3cd25ce355ac6149ea5.1000x1000x1.jpg" alt="Portada del álbum con diseño abstracto en verde y negro estilo Spotify">
+                </div>
+                <h1 class="song-title">Reggaetón lento (bailemos)</h1>
+                <p class="song-artist">Artista CNCO</p>
+                <audio id="audio" src="sounds/cnco-reggaeton-lento-bailemos_CxptD5rT.mp3"></audio>
+            </div>
+        </div>
+
+        <div class="lyrics-container" id="lyricsContainer">
+            <!-- Las letras se insertarán dinámicamente -->
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress" id="progressBar"></div>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn" id="playBtn">Reproducir</button>
+            <button class="control-btn" id="pauseBtn">Pausar</button>
+        </div>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const lyricsContainer = document.getElementById('lyricsContainer');
+        const progressBar = document.getElementById('progressBar');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const audio = document.getElementById('audio'); // 🎵 referencia al audio
+
+        // Letras con tiempo en segundos ⏱ (ajústalos según la canción real)
+        const lyrics = [
+            { time: 0, text: "I know you like it when I take you to the floor" },
+            { time: 5, text: "I know you like this reggaetón lento" },
+            { time: 8, text: "This ain't stoppin' baby 'til I say so" },
+            { time: 10, text: "Come get come get some more" },
+            { time: 13, text: "Es imposible atrasar las horas" },
+            { time: 16, text: "Cada minuto contigo es un sueño" },
+            { time: 19, text: "Quisiera ser su confidente" },
+            { time: 21, text: "¿Por qué no te atreves y lo hacemos ahora?" },
+            { time: 26, text: "No te pongas tímida" },
+            { time: 30, text: "Estamos tú y yo a solas" }
+        ];
+
+        // Crear elementos de letras dinámicamente
+        lyrics.forEach(line => {
+            const lyricElement = document.createElement('div');
+            lyricElement.className = 'lyric-line';
+            lyricElement.textContent = line.text;
+            lyricsContainer.appendChild(lyricElement);
+        });
+
+        const lyricElements = document.querySelectorAll('.lyric-line');
+
+        // Actualizar línea activa en base al tiempo real del audio 🎶
+        audio.addEventListener('timeupdate', () => {
+            const currentTime = audio.currentTime;
+
+            lyrics.forEach((line, i) => {
+                if (currentTime >= line.time && (i === lyrics.length - 1 || currentTime < lyrics[i + 1].time)) {
+                    lyricElements.forEach(el => el.classList.remove('active'));
+                    lyricElements[i].classList.add('active');
+                    lyricElements[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+
+            // Actualizar barra de progreso
+            const progress = (audio.currentTime / audio.duration) * 100;
+            progressBar.style.width = progress + '%';
+        });
+
+        // Botones de control ▶️⏸
+        playBtn.addEventListener('click', () => audio.play());
+        pauseBtn.addEventListener('click', () => audio.pause());
+    });
+</script>
+
+</body>
+</html>

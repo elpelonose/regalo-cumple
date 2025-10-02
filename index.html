@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Regalo con Confeti</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-image: url(img/fondo1.jpg);
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      flex-direction: column;
+      transition: background 1s ease;
+    }
+
+    /* 🎁 Regalo */
+    .gift-container {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s;
+      z-index: 5;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { filter: drop-shadow(0 0 5px #fff); }
+      to { filter: drop-shadow(0 0 25px #ff5252); }
+    }
+
+    .gift-box {
+      width: 150px;
+      height: 120px;
+      background: #FF6B6B;
+      position: relative;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .gift-lid {
+      width: 160px;
+      height: 40px;
+      background: #FF5252;
+      position: absolute;
+      top: -40px;
+      left: -5px;
+      border-radius: 8px 8px 0 0;
+      transform-origin: bottom center;
+      transition: transform 1s ease-in-out;
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 40px;
+      background: #4ECDC4;
+      border-radius: 50%;
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 20px;
+      background: #4ECDC4;
+      border-radius: 10px;
+    }
+
+    .gift-bow::before {
+      top: 10px;
+      left: -30px;
+      transform: rotate(-45deg);
+    }
+
+    .gift-bow::after {
+      top: 10px;
+      right: -30px;
+      transform: rotate(45deg);
+    }
+
+    /* 🎉 Tapa vuela */
+    .gift-container.open .gift-lid {
+      transform: rotate(-45deg) translateY(-100px);
+      animation: flyAway 2s ease-in-out forwards;
+    }
+
+    @keyframes flyAway {
+      0% { transform: rotate(-45deg) translateY(0); opacity: 1; }
+      100% { transform: rotate(-45deg) translateY(-300px); opacity: 0; }
+    }
+
+    /* 🎊 Confeti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      opacity: 0;
+      border-radius: 2px;
+    }
+
+    @keyframes confettiExplode {
+      0%   { transform: translate(0,0) rotate(0deg); opacity: 1; }
+      40%  { transform: translate(var(--x), var(--y)) rotate(360deg); opacity: 1; }
+      100% { transform: translate(var(--x2), var(--y2)) rotate(720deg); opacity: 0; }
+    }
+
+    /* Mesa */
+    .mesa {
+      margin-top: 20px;
+      width: 300px;
+      height: 40px;
+      background: #8B4513;
+      border-radius: 5px 5px 0 0;
+      box-shadow: 0 -5px 15px rgba(0,0,0,0.4);
+    }
+
+    /* Regalo desaparece */
+    .gift-container.oculta {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
+      z-index: 20;
+      color: white;
+      text-align: center;
+    }
+
+    .overlay.mostrar {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .overlay img {
+      width: 200px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(255,255,255,0.3);
+    }
+
+    .overlay p {
+      max-width: 400px;
+      font-size: 18px;
+      background: rgba(255,255,255,0.1);
+      padding: 12px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    /* 📢 Instrucciones */
+    .instructions {
+      margin-top: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 18px;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 10px 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .click-counter {
+      font-weight: bold;
+      color: #FFD93D;
+    }
+
+    /* ➡ Flecha al siguiente */
+    .next-arrow {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      font-size: 28px;
+      color: white;
+      background: linear-gradient(135deg, #ff5252, #ff7979);
+      border: none;
+      border-radius: 50%;
+      padding: 18px 22px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: none;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+      animation: bounce 1.5s infinite;
+      z-index: 30;
+    }
+
+    .next-arrow:hover {
+      background: linear-gradient(135deg, #ff7979, #ff5252);
+      transform: scale(1.1);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ⚫ Pantalla negra al salir */
+    .fade-out {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      opacity: 0;
+      animation: fadeOut 1s forwards;
+      z-index: 50;
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 🎁 Regalo -->
+  <div class="gift-container" id="gift">
+    <div class="gift-box">
+      <div class="gift-lid"></div>
+      <div class="gift-bow"></div>
+    </div>
+  </div>
+
+  <!-- Mesa -->
+  <div class="mesa"></div>
+
+  <!-- Instrucciones -->
+  <div class="instructions">
+    ¡Haz clic en el regalo <span class="click-counter" id="counter">200</span> veces para abrirlo!
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay">
+    <img src="img/bonnie2.jpg" alt="Sorpresa">
+    <p>✨ Feliz cumple años (no habia recursos para el regalo)✨- psdt: No tenia tiempo para poder escribirte o buscarte si en algun momento sentiste que me canse de ti pues me
+      tendras que aguantar aun mas tiempo <:)</p>
+    <!-- Flecha al siguiente HTML -->
+    <button class="next-arrow" id="nextBtn">➡</button>
+  </div>
+
+  <!-- Fondo negro transición -->
+  <div class="fade" id="fade"></div>
+  <audio id="soundGift" src="sounds/sorpresa.mp3"></audio>
+
+ <script>
+  const gift = document.getElementById('gift');
+  const overlay = document.getElementById('overlay');
+  const counter = document.getElementById('counter');
+  const nextBtn = document.getElementById('nextBtn');
+  const fade = document.getElementById('fade');
+
+  let clickCount = 0;
+  const totalClicksNeeded = 200;
+
+  gift.addEventListener('click', () => {
+    clickCount++;
+    counter.textContent = totalClicksNeeded - clickCount;
+
+    // 🎁 efecto agrandar/achicar
+    gift.style.transform = 'scale(1.2)';
+    setTimeout(() => {
+      gift.style.transform = 'scale(1)';
+    }, 150);
+
+    if (clickCount === totalClicksNeeded) {
+      openGift();
+    }
+  });
+
+  function openGift() {
+    // 🎵 reproducir sonido al abrir
+    const sound = document.getElementById('soundGift');
+    sound.currentTime = 0; 
+    sound.play();
+
+    gift.classList.add('open');
+    createConfetti();
+
+    setTimeout(() => {
+      gift.classList.add('oculta');
+      document.querySelector('.instructions').style.display = 'none';
+
+      // Mostrar overlay
+      setTimeout(() => {
+        overlay.classList.add('mostrar');
+        nextBtn.style.display = 'block'; // mostrar flecha
+      }, 800);
+    }, 1200);
+  }
+
+  function createConfetti() {
+    const colors = ['#FF5252', '#4ECDC4', '#FFD93D', '#6BCB77', '#FF9B71'];
+    const giftBox = gift.getBoundingClientRect();
+    const centerX = giftBox.left + giftBox.width / 2;
+    const centerY = giftBox.top + giftBox.height / 2;
+
+    for (let i = 0; i < 400; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = centerX + 'px';
+      confetti.style.top = centerY + 'px';
+      confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+      const angle = Math.random() * Math.PI;
+      const radius = Math.random() * 500;
+      const x = Math.cos(angle) * radius;
+      const y = -Math.abs(Math.sin(angle) * radius + 200);
+
+      const x2 = x + (Math.random() * 200 - 100);
+      const y2 = y + 700;
+
+      confetti.style.setProperty('--x', `${x}px`);
+      confetti.style.setProperty('--y', `${y}px`);
+      confetti.style.setProperty('--x2', `${x2}px`);
+      confetti.style.setProperty('--y2', `${y2}px`);
+
+      confetti.style.animation = `confettiExplode ${Math.random() * 3 + 3}s ease-out forwards`;
+      confetti.style.animationDelay = Math.random() * 0.5 + 's';
+
+      document.body.appendChild(confetti);
+    }
+  }
+
+  // Flecha lleva al siguiente HTML con transición negra
+  nextBtn.addEventListener('click', () => {
+    const fadeOverlay = document.createElement('div');
+    fadeOverlay.classList.add('fade-out');
+    document.body.appendChild(fadeOverlay);
+
+    setTimeout(() => {
+      window.location.href = "index2.html";
+    }, 1000);
+  });
+</script>
+
+</body>
+</html>
